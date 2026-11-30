@@ -37,14 +37,20 @@ void WebDashboard::handleRoot() {
 }
 
 void WebDashboard::handleApi() {
-  char json[192];
+  char json[320];
   snprintf(json, sizeof(json),
-           "{\"temperature\":%.1f,\"humidity\":%.1f,\"air\":%d,\"co2\":%.0f,\"level\":\"%s\",\"dhtOk\":%s}",
+           "{\"temperature\":%.1f,\"humidity\":%.1f,\"air\":%d,\"co2\":%.0f,\"dhtOk\":%s,"
+           "\"co2Level\":\"%s\",\"temperatureLevel\":\"%s\",\"humidityLevel\":\"%s\","
+           "\"room\":\"%s\",\"roomCause\":\"%s\"}",
            reading_.dhtOk ? reading_.temperature : 0.0f,
            reading_.dhtOk ? reading_.humidity : 0.0f,
            reading_.air,
            isnan(reading_.co2) ? 0.0f : reading_.co2,
-           reading_.airLevel,
-           reading_.dhtOk ? "true" : "false");
+           reading_.dhtOk ? "true" : "false",
+           qualityLabel(reading_.co2Quality),
+           qualityLabel(reading_.temperatureQuality),
+           qualityLabel(reading_.humidityQuality),
+           qualityLabel(reading_.room),
+           reading_.roomCause);
   server_.send(200, "application/json", json);
 }

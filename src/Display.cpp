@@ -46,6 +46,6 @@ void Display::showReadings(const Reading& reading) {
     oled_.println();
   }
   oled_.printf("CO2: ~%.0f ppm\n", reading.co2);
-  oled_.printf("Nivel: %s", reading.airLevel);
+  oled_.printf("Hab.: %s", qualityLabel(reading.room));
   oled_.display();
 }

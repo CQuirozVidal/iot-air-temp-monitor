@@ -37,10 +37,19 @@ constexpr float MQ135_CURVE_A = 116.6020682f;
 constexpr float MQ135_CURVE_B = -2.769034857f;
 constexpr float CLEAN_AIR_PPM = 420.0f;
 
-// Niveles de calidad del aire, en ppm de CO2.
+// Calidad de la habitación: Buena / Regular / Mala (rangos de confort interior habituales).
 constexpr float CO2_GOOD_MAX = 800.0f;
-constexpr float CO2_MODERATE_MAX = 1200.0f;
-constexpr float CO2_BAD_MAX = 2000.0f;
+constexpr float CO2_FAIR_MAX = 1200.0f;
+
+constexpr float TEMP_GOOD_MIN = 20.0f;
+constexpr float TEMP_GOOD_MAX = 26.0f;
+constexpr float TEMP_FAIR_MIN = 18.0f;
+constexpr float TEMP_FAIR_MAX = 28.0f;
+
+constexpr float HUM_GOOD_MIN = 40.0f;
+constexpr float HUM_GOOD_MAX = 60.0f;
+constexpr float HUM_FAIR_MIN = 30.0f;
+constexpr float HUM_FAIR_MAX = 70.0f;
 
 // Tiempos, en milisegundos.
 constexpr uint32_t READ_INTERVAL_MS = 2000;  // El DHT22 no admite lecturas más rápidas.

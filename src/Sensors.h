@@ -12,7 +12,7 @@ class Sensors {
 
  private:
   float estimateCo2(int raw);
-  static const char* classifyCo2(float ppm);
+  static void rateRoom(Reading& reading);
 
   DHT dht_;
   float r0_ = 0.0f;

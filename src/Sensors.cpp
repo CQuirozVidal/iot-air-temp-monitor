@@ -4,6 +4,38 @@
 
 #include "config.h"
 
+const char* qualityLabel(Quality quality) {
+  switch (quality) {
+    case Quality::Good: return "Buena";
+    case Quality::Fair: return "Regular";
+    case Quality::Bad: return "Mala";
+    default: return "--";
+  }
+}
+
+namespace {
+
+Quality rateCo2(float ppm) {
+  if (isnan(ppm)) return Quality::Unknown;
+  if (ppm <= config::CO2_GOOD_MAX) return Quality::Good;
+  if (ppm <= config::CO2_FAIR_MAX) return Quality::Fair;
+  return Quality::Bad;
+}
+
+Quality rateTemperature(float c) {
+  if (c >= config::TEMP_GOOD_MIN && c <= config::TEMP_GOOD_MAX) return Quality::Good;
+  if (c >= config::TEMP_FAIR_MIN && c <= config::TEMP_FAIR_MAX) return Quality::Fair;
+  return Quality::Bad;
+}
+
+Quality rateHumidity(float h) {
+  if (h >= config::HUM_GOOD_MIN && h <= config::HUM_GOOD_MAX) return Quality::Good;
+  if (h >= config::HUM_FAIR_MIN && h <= config::HUM_FAIR_MAX) return Quality::Fair;
+  return Quality::Bad;
+}
+
+}  // namespace
+
 Sensors::Sensors() : dht_(config::DHT_PIN, DHT22) {
   // Rs/R0 que la curva asigna al aire limpio.
   cleanAirRatio_ = powf(config::CLEAN_AIR_PPM / config::MQ135_CURVE_A, 1.0f / config::MQ135_CURVE_B);
@@ -17,7 +49,7 @@ Reading Sensors::read() {
   Reading reading;
   reading.air = analogRead(config::MQ135_PIN);
   reading.co2 = estimateCo2(reading.air);
-  reading.airLevel = classifyCo2(reading.co2);
+  reading.co2Quality = rateCo2(reading.co2);
 
   float t = dht_.readTemperature();
   float h = dht_.readHumidity();
@@ -26,7 +58,11 @@ Reading Sensors::read() {
   if (reading.dhtOk) {
     reading.temperature = t + config::TEMP_OFFSET;
     reading.humidity = constrain(h + config::HUMIDITY_OFFSET, 0.0f, 100.0f);
+    reading.temperatureQuality = rateTemperature(reading.temperature);
+    reading.humidityQuality = rateHumidity(reading.humidity);
   }
+
+  rateRoom(reading);
   return reading;
 }
 
@@ -44,10 +80,20 @@ float Sensors::estimateCo2(int raw) {
   return config::MQ135_CURVE_A * powf(rs / r0_, config::MQ135_CURVE_B);
 }
 
-const char* Sensors::classifyCo2(float ppm) {
-  if (isnan(ppm)) return "--";
-  if (ppm <= config::CO2_GOOD_MAX) return "Buena";
-  if (ppm <= config::CO2_MODERATE_MAX) return "Moderada";
-  if (ppm <= config::CO2_BAD_MAX) return "Mala";
-  return "Muy mala";
+// El estado de la habitación es la peor de las tres variables; sin DHT22 se evalúa solo el CO2.
+void Sensors::rateRoom(Reading& reading) {
+  reading.room = reading.co2Quality;
+  reading.roomCause = "CO2";
+
+  if (reading.temperatureQuality > reading.room) {
+    reading.room = reading.temperatureQuality;
+    reading.roomCause = "temperatura";
+  }
+  if (reading.humidityQuality > reading.room) {
+    reading.room = reading.humidityQuality;
+    reading.roomCause = "humedad";
+  }
+  if (reading.room == Quality::Good) {
+    reading.roomCause = "todo en rango";
+  }
 }

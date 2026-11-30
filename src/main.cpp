@@ -17,12 +17,13 @@ WebDashboard web;
 uint32_t lastReadAt = 0;
 
 void logReading(const Reading& reading) {
+  Serial.printf("Habitacion: %s (%s)  CO2: ~%.0f ppm (%s)", qualityLabel(reading.room), reading.roomCause,
+                reading.co2, qualityLabel(reading.co2Quality));
   if (reading.dhtOk) {
-    Serial.printf("Aire: %d  CO2: ~%.0f ppm (%s)  T: %.1f C  H: %.1f %%\n", reading.air,
-                  reading.co2, reading.airLevel, reading.temperature, reading.humidity);
+    Serial.printf("  T: %.1f C (%s)  H: %.1f %% (%s)\n", reading.temperature,
+                  qualityLabel(reading.temperatureQuality), reading.humidity, qualityLabel(reading.humidityQuality));
   } else {
-    Serial.printf("Aire: %d  CO2: ~%.0f ppm (%s)  DHT22 read failed\n", reading.air,
-                  reading.co2, reading.airLevel);
+    Serial.println("  DHT22 read failed");
   }
 }
 
