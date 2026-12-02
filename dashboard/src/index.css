@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "@fontsource/archivo/500.css";
+@import "@fontsource/archivo/800.css";
+@import "@fontsource/archivo-narrow/500.css";
+@import "@fontsource/archivo-narrow/700.css";
+
+/* Colores del tema claro (por defecto). */
+:root,
+[data-theme='light'] {
+  --bg: #eef1f4;
+  --panel: #ffffff;
+  --line: #c9ced6;
+  --ink: #10131a;
+  --muted: #3a4350;
+  --bar: #2338a8;
+  --tag: #10131a;
+  --tag-fg: #ffffff;
+  --good: #237a3f;
+  --good-fg: #ffffff;
+  --fair: #f2b705;
+  --fair-fg: #10131a;
+  --bad: #c8361e;
+  --bad-fg: #ffffff;
+  --accent: #2338a8;
+  --accent-fg: #ffffff;
+  --active: #10131a;
+  --active-fg: #ffd23f;
+}
+
+/* Colores del tema oscuro: los de calidad se reajustan para mantener el contraste. */
+[data-theme='dark'] {
+  --bg: #0e1117;
+  --panel: #181c25;
+  --line: #2c3340;
+  --ink: #e8ebf0;
+  --muted: #a0aab8;
+  --bar: #16236b;
+  --tag: #ffd23f;
+  --tag-fg: #10131a;
+  --good: #3cbf67;
+  --good-fg: #06210f;
+  --fair: #f2b705;
+  --fair-fg: #10131a;
+  --bad: #ff7a5c;
+  --bad-fg: #1d0803;
+  --accent: #ffd23f;
+  --accent-fg: #10131a;
+  --active: #ffd23f;
+  --active-fg: #10131a;
+}
+
+/* Expone las variables como clases de Tailwind: bg-panel, text-ink, border-line, etc. */
+@theme inline {
+  --color-page: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-bar: var(--bar);
+  --color-tag: var(--tag);
+  --color-tag-fg: var(--tag-fg);
+  --color-good: var(--good);
+  --color-good-fg: var(--good-fg);
+  --color-fair: var(--fair);
+  --color-fair-fg: var(--fair-fg);
+  --color-bad: var(--bad);
+  --color-bad-fg: var(--bad-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-active: var(--active);
+  --color-active-fg: var(--active-fg);
+
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-label: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+}
